@@ -1,0 +1,674 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore hands-on STEM activities, coding, engineering, design challenges, and creative classroom ideas.">
+  <meta name="theme-color" content="#e4f8f1">
+  <title>STEM Playground | Playground EDU</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    :root {
+      --purple:#168f83;
+      --deep:#174d4b;
+      --lav:#d9f4eb;
+      --pink:#d8f3ef;
+      --mint:#c9f1e8;
+      --sky:#d7f1f5;
+      --yellow:#fff0bd;
+      --coral:#f5a58d;
+      --paper:#fbfffd;
+      --ink:#284744;
+      --muted:#64807b;
+      --shadow:0 16px 40px rgba(37,126,112,.12);
+    }
+
+    body { background:#fbfffd; color:var(--ink); }
+    .announcement { background:#174d4b; }
+    .announcement span { color:#ffe18c; }
+    .brand-name { color:#168f83; }
+    .brand-name span { background:#168f83; }
+    .brand-mark { background:linear-gradient(135deg,#53c6ad,#7bcbd1); }
+    .main-nav a:hover,.footer-links a:hover { color:#168f83; }
+    .header-cta { background:#ddf5ed;color:#167e73; }
+    .menu-toggle { color:#168f83; }
+
+    .stem-hero {
+      min-height:490px;
+      padding:65px 8vw;
+      display:grid;
+      grid-template-columns:1.1fr .9fr;
+      gap:35px;
+      align-items:center;
+      background:
+        radial-gradient(ellipse at 85% 35%,#c9f0e8,transparent 38%),
+        radial-gradient(ellipse at 8% 90%,#e4f7d9,transparent 34%),
+        linear-gradient(120deg,#f7fffb,#e9f8f3 60%,#f3fcf8);
+      position:relative;
+      overflow:hidden;
+    }
+    .stem-hero h1 {
+      font:700 clamp(43px,5.4vw,70px)/.98 Fredoka;
+      color:#174d4b;
+      letter-spacing:-1.5px;
+      margin:0 0 20px;
+    }
+    .stem-hero h1 span { color:#159b8b; }
+    .stem-hero p {
+      max-width:560px;
+      font-size:15px;
+      line-height:1.75;
+      color:#587570;
+    }
+    .stem-hero-art {
+      min-height:320px;
+      display:grid;
+      place-items:center;
+      position:relative;
+    }
+    .stem-orbit {
+      position:absolute;
+      width:310px;
+      height:170px;
+      border:3px solid #8ed9c9;
+      border-radius:50%;
+      transform:rotate(-25deg);
+    }
+    .stem-orbit.two {
+      width:350px;
+      height:205px;
+      border-color:#b6e4d8;
+      transform:rotate(35deg);
+    }
+    .stem-symbol {
+      font-size:145px;
+      color:#25a99a;
+      text-shadow:7px 8px #fff;
+      z-index:1;
+    }
+    .stem-spark {
+      position:absolute;
+      color:#e9ad4e;
+      font-size:35px;
+    }
+    .stem-spark.one { top:12%;right:14%; }
+    .stem-spark.two { bottom:12%;left:13%;color:#7dc8bd; }
+
+    .stem-strip {
+      background:#dff5ed;
+      color:#286c62;
+      padding:18px 8vw;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:15px;
+      flex-wrap:wrap;
+      font-size:12px;
+    }
+    .stem-strip strong { font:600 18px Fredoka; }
+    .stem-strip a {
+      background:white;
+      border-radius:25px;
+      padding:10px 15px;
+      font-weight:800;
+      color:#168f83;
+    }
+
+    .stem-main { max-width:1200px;margin:auto;padding:65px 5vw 80px; }
+    .stem-heading { margin-bottom:25px; }
+    .stem-heading h2 {
+      font:600 clamp(30px,4vw,43px)/1.05 Fredoka;
+      color:#174d4b;
+      margin:0 0 10px;
+    }
+    .stem-heading h2 span { color:#159b8b; }
+    .stem-heading p {
+      max-width:650px;
+      color:#64807b;
+      font-size:13px;
+      line-height:1.7;
+    }
+
+    .stem-categories {
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:14px;
+      margin:28px 0 58px;
+    }
+    .stem-category {
+      padding:20px;
+      border-radius:20px;
+      background:white;
+      border:1px solid #e3f2ec;
+      box-shadow:0 8px 22px #367d6b0c;
+    }
+    .stem-category .category-icon {
+      width:48px;
+      height:48px;
+      border-radius:15px;
+      display:grid;
+      place-items:center;
+      font-size:26px;
+      margin-bottom:13px;
+    }
+    .stem-category h3 {
+      font:600 18px Fredoka;
+      color:#174d4b;
+      margin:0 0 7px;
+    }
+    .stem-category p {
+      font-size:11px;
+      line-height:1.6;
+      color:#6c837e;
+      margin:0;
+    }
+    .cat-green { background:#d9f4e9; }
+    .cat-blue { background:#d9f1f4; }
+    .cat-yellow { background:#fff0c5; }
+    .cat-peach { background:#ffe4d9; }
+
+    .stem-finder {
+      background:linear-gradient(120deg,#e3f7ef,#e5f5f6);
+      border-radius:25px;
+      padding:25px;
+      margin-bottom:55px;
+      box-shadow:var(--shadow);
+    }
+    .stem-finder h2 {
+      font:600 25px Fredoka;
+      color:#174d4b;
+      margin:0 0 15px;
+    }
+    .stem-filters {
+      display:grid;
+      grid-template-columns:1.5fr 1fr auto;
+      gap:10px;
+    }
+    .stem-filters input,.stem-filters select {
+      width:100%;
+      min-width:0;
+      padding:13px 15px;
+      border:1px solid #cce6dc;
+      border-radius:25px;
+      background:#ffffffeb;
+      color:#365c56;
+      font-size:12px;
+    }
+    .stem-filters button {
+      border:0;
+      background:white;
+      color:#168f83;
+      border-radius:25px;
+      padding:0 17px;
+      font-size:11px;
+      font-weight:800;
+      cursor:pointer;
+    }
+
+    .stem-cards {
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:16px;
+    }
+    .stem-card-item {
+      border:1px solid #e4f0eb;
+      border-radius:21px;
+      padding:21px;
+      background:white;
+      box-shadow:0 8px 22px #367d6b0b;
+      display:flex;
+      flex-direction:column;
+      min-height:245px;
+    }
+    .stem-tags { display:flex;gap:6px;flex-wrap:wrap;margin-bottom:13px; }
+    .stem-tag {
+      font-size:9px;
+      font-weight:800;
+      padding:5px 9px;
+      border-radius:20px;
+      background:#def5ed;
+      color:#247e70;
+    }
+    .stem-tag.grade { background:#e1f1f5;color:#397e8b; }
+    .stem-card-item h3 {
+      font:600 20px Fredoka;
+      color:#174d4b;
+      margin:0 0 9px;
+    }
+    .stem-card-item p {
+      font-size:11px;
+      line-height:1.65;
+      color:#6b817c;
+      margin:0 0 16px;
+    }
+    .stem-card-item button {
+      margin-top:auto;
+      align-self:flex-start;
+      border:0;
+      background:none;
+      color:#168f83;
+      font-size:11px;
+      font-weight:800;
+      padding:0;
+      cursor:pointer;
+    }
+    .stem-empty {
+      grid-column:1/-1;
+      background:#f1faf6;
+      padding:30px;
+      text-align:center;
+      border-radius:18px;
+      color:#64807b;
+    }
+
+    .stem-challenge {
+      margin-top:65px;
+      border-radius:28px;
+      padding:35px;
+      background:linear-gradient(110deg,#d9f4e9,#d9f1f4);
+      display:grid;
+      grid-template-columns:1fr auto;
+      gap:25px;
+      align-items:center;
+    }
+    .stem-challenge h2 {
+      font:600 29px Fredoka;
+      color:#174d4b;
+      margin:0 0 8px;
+    }
+    .stem-challenge p {
+      color:#587570;
+      font-size:12px;
+      line-height:1.7;
+      max-width:600px;
+      margin:0;
+    }
+    .stem-challenge .button-primary {
+      background:linear-gradient(110deg,#27b49e,#168f83);
+      white-space:nowrap;
+    }
+
+    .stem-dialog {
+      display:none;
+      position:fixed;
+      inset:0;
+      z-index:50;
+      background:#123b3699;
+      align-items:center;
+      justify-content:center;
+      padding:18px;
+    }
+    .stem-dialog.open { display:flex; }
+    .stem-dialog-box {
+      width:min(100%,540px);
+      max-height:85vh;
+      overflow:auto;
+      background:white;
+      border-radius:25px;
+      padding:28px;
+      position:relative;
+    }
+    .stem-dialog-box h2 {
+      font:600 28px Fredoka;
+      color:#174d4b;
+      margin:0 35px 12px 0;
+    }
+    .stem-dialog-box p,.stem-dialog-box li {
+      color:#64807b;
+      font-size:13px;
+      line-height:1.7;
+    }
+    .stem-close {
+      position:absolute;
+      right:15px;
+      top:12px;
+      border:0;
+      border-radius:50%;
+      width:33px;
+      height:33px;
+      background:#e5f5ef;
+      color:#168f83;
+      font-size:21px;
+      cursor:pointer;
+    }
+
+    .site-footer { background:#174d4b; }
+    .footer-brand .brand-name { color:white; }
+    .footer-brand .brand-name span { background:#d7f3e9;color:#176c62; }
+
+    @media(max-width:850px) {
+      .stem-hero { grid-template-columns:1fr .75fr; }
+      .stem-categories { grid-template-columns:repeat(2,1fr); }
+      .stem-cards { grid-template-columns:repeat(2,1fr); }
+    }
+    @media(max-width:620px) {
+      .stem-hero { grid-template-columns:1fr;text-align:center;padding:45px 22px; }
+      .stem-hero p { margin-left:auto;margin-right:auto; }
+      .stem-hero-art { min-height:240px; }
+      .stem-symbol { font-size:115px; }
+      .stem-orbit { width:260px;height:140px; }
+      .stem-orbit.two { width:290px;height:170px; }
+      .stem-strip { padding:16px 20px; }
+      .stem-main { padding:45px 18px 60px; }
+      .stem-filters,.stem-categories,.stem-cards { grid-template-columns:1fr 1fr; }
+      .stem-filters button { padding:12px; }
+      .stem-challenge { grid-template-columns:1fr;padding:27px 22px; }
+      .stem-challenge .button { justify-content:center; }
+    }
+    @media(max-width:390px) {
+      .stem-categories,.stem-cards,.stem-filters { grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="announcement"><span>✦</span> STEM PLAYGROUND <span>✦</span> Imagine it. Build it. Discover it.</div>
+
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Playground EDU home">
+      <span class="brand-mark">✳</span>
+      <span class="brand-name">Playground<span>EDU</span></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <nav class="main-nav" id="mainNav">
+      <a href="teacher.html">Teacher</a>
+      <a href="stem.html">STEM</a>
+      <a href="student.html">Student</a>
+      <a href="index.html">Main Playground</a>
+    </nav>
+    <a class="header-cta" href="#stem-activities">Explore STEM <span>↘</span></a>
+  </header>
+
+  <section class="stem-hero">
+    <div>
+      <div class="eyebrow">WELCOME TO THE STEM PLAYGROUND</div>
+      <h1>Big questions.<br><span>Brilliant discoveries.</span></h1>
+      <p>Make room for curiosity! Explore hands-on challenges, creative problem-solving, coding, engineering, and ways to bring STEM into everyday learning.</p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="#stem-activities">Explore activities <span>→</span></a>
+        <a class="text-link" href="#stem-challenge">Try a challenge ↓</a>
+      </div>
+    </div>
+    <div class="stem-hero-art" aria-hidden="true">
+      <div class="stem-orbit"></div>
+      <div class="stem-orbit two"></div>
+      <div class="stem-symbol">⚗</div>
+      <span class="stem-spark one">✦</span>
+      <span class="stem-spark two">✧</span>
+    </div>
+  </section>
+
+  <div class="stem-strip">
+    <strong>Curiosity is your superpower. ✦</strong>
+    <span>Ask questions. Test ideas. Learn by doing.</span>
+    <a href="#stem-activities">Find your next idea ↓</a>
+  </div>
+
+  <main class="stem-main">
+    <section>
+      <div class="stem-heading">
+        <div class="eyebrow">EXPLORE THE POSSIBILITIES</div>
+        <h2>So many ways to <span>STEM.</span></h2>
+        <p>STEM is more than a subject. It's a way to think, create, test, wonder, and solve real problems.</p>
+      </div>
+
+      <div class="stem-categories">
+        <article class="stem-category">
+          <div class="category-icon cat-green">⚙</div>
+          <h3>Engineering</h3>
+          <p>Design, build, test, improve, and try again. Big ideas start with small prototypes.</p>
+        </article>
+        <article class="stem-category">
+          <div class="category-icon cat-blue">⌘</div>
+          <h3>Coding & Technology</h3>
+          <p>Explore algorithms, computational thinking, robotics, and creative technology.</p>
+        </article>
+        <article class="stem-category">
+          <div class="category-icon cat-yellow">⚗</div>
+          <h3>Science & Discovery</h3>
+          <p>Ask questions, investigate patterns, experiment, and make sense of the world.</p>
+        </article>
+        <article class="stem-category">
+          <div class="category-icon cat-peach">✎</div>
+          <h3>Creative Design</h3>
+          <p>Use imagination, empathy, and iteration to make ideas better for everyone.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="stem-finder" id="stem-activities">
+      <h2>Find your next STEM adventure ✧</h2>
+      <div class="stem-filters">
+        <input id="stemSearch" type="search" placeholder="Try: coding, towers, teamwork..." aria-label="Search STEM activities">
+        <select id="stemGrade" aria-label="Filter by grade">
+          <option value="">All grade levels</option>
+          <option>K–2</option>
+          <option>3–5</option>
+          <option>6</option>
+          <option>All K–6</option>
+        </select>
+        <button id="stemClear" type="button">Clear filters ↺</button>
+      </div>
+    </section>
+
+    <section>
+      <div class="stem-heading">
+        <div class="eyebrow">THE STEM STARTER COLLECTION</div>
+        <h2>Ready, set, <span>experiment!</span></h2>
+        <p id="stemCount">Explore activities designed to get students thinking, making, and testing ideas.</p>
+      </div>
+      <div class="stem-cards" id="stemCards"></div>
+    </section>
+
+    <section class="stem-challenge" id="stem-challenge">
+      <div>
+        <div class="eyebrow">YOUR NEXT BIG IDEA</div>
+        <h2>Think like an inventor!</h2>
+        <p>Choose a problem, imagine a solution, sketch your idea, build a prototype, and test it. Remember: a first try is just the beginning!</p>
+      </div>
+      <a class="button button-primary" href="#stem-activities">Find a design challenge →</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="index.html">
+      <span class="brand-mark">✳</span>
+      <span class="brand-name">Playground<span>EDU</span></span>
+    </a>
+    <p>Where teaching and curiosity come to play.</p>
+    <div class="footer-links">
+      <a href="teacher.html">Teacher</a>
+      <a href="stem.html">STEM</a>
+      <a href="student.html">Student</a>
+      <a href="index.html">Home</a>
+    </div>
+    <small>© <span id="year"></span> Playground EDU. Made for curious minds.</small>
+  </footer>
+
+  <div class="stem-dialog" id="stemDialog" role="dialog" aria-modal="true" aria-labelledby="stemDialogTitle">
+    <div class="stem-dialog-box">
+      <button class="stem-close" id="stemClose" aria-label="Close">×</button>
+      <div class="eyebrow">LET'S EXPLORE THIS IDEA</div>
+      <h2 id="stemDialogTitle"></h2>
+      <div id="stemDialogBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const activities = [
+      {
+        title:"The Tallest Tower Challenge",category:"Engineering",grade:"K–2",
+        description:"Build the tallest free-standing tower you can using a limited collection of classroom materials.",
+        body:"Can you build a tower that stands on its own? Start with a plan, build a first version, and test how tall you can make it.",
+        steps:["Choose a few materials, such as paper, cups, or craft sticks.","Sketch your tower before building.","Build, measure, and test whether it can stand on its own.","Change one thing and see if your design improves."]
+      },
+      {
+        title:"Code a Classroom Robot",category:"Coding",grade:"3–5",
+        description:"Use step-by-step directions to guide a partner through a simple maze.",
+        body:"One student is the robot. Another student is the programmer. Can your instructions get the robot to the goal?",
+        steps:["Create a simple grid or obstacle course.","Choose commands such as forward, turn left, and turn right.","Write the directions in order.","Test the code and debug any mistakes."]
+      },
+      {
+        title:"Paper Bridge Engineers",category:"Engineering",grade:"3–5",
+        description:"Discover how folding and shape can make a simple sheet of paper stronger.",
+        body:"Your challenge is to design a paper bridge that can hold as many counters as possible between two supports.",
+        steps:["Place two books a short distance apart.","Test a flat sheet of paper as a bridge.","Try folding, rolling, or layering the paper.","Compare which design holds the most weight."]
+      },
+      {
+        title:"Mystery Science Investigator",category:"Science",grade:"All K–6",
+        description:"Make observations, ask questions, and develop a testable prediction about an everyday object.",
+        body:"Scientists look closely before they jump to conclusions. Choose an everyday object and investigate what you can learn from careful observations.",
+        steps:["Choose a safe classroom object.","Write or draw five observations.","Create one question you could investigate.","Make a prediction and explain your reasoning."]
+      },
+      {
+        title:"Design a Helpful Invention",category:"Creative Design",grade:"3–5",
+        description:"Invent something that solves a small everyday problem for a real user.",
+        body:"Think of a problem someone experiences at school or at home. Design an invention that could make that task easier.",
+        steps:["Identify a problem and who experiences it.","Brainstorm at least three possible solutions.","Sketch and label your favorite idea.","Explain how your invention helps its user."]
+      },
+      {
+        title:"Unplugged Algorithm Dance",category:"Coding",grade:"K–2",
+        description:"Create a sequence of movement commands and see what happens when the order changes.",
+        body:"An algorithm is a set of steps. Create a dance routine using simple commands, then see if a friend can follow your sequence.",
+        steps:["Choose three movements, such as clap, jump, and turn.","Put the movements in a specific order.","Write or draw your sequence.","Swap sequences with a partner and follow their algorithm."]
+      },
+      {
+        title:"Protect the Precious Package",category:"Engineering",grade:"3–5",
+        description:"Design a protective package to keep a small classroom object safe during a drop test.",
+        body:"Your mission is to protect a small, lightweight object using a limited amount of safe classroom materials.",
+        steps:["Choose a small object to protect.","Select a few materials for cushioning.","Design and build a protective package.","Test from a low, teacher-approved height and improve your design."]
+      },
+      {
+        title:"Pattern Detectives",category:"Math & Science",grade:"K–2",
+        description:"Find, describe, and create patterns using shapes, colors, sounds, or movements.",
+        body:"Patterns help us make predictions. Look around your classroom for patterns, then create one of your own.",
+        steps:["Find a pattern in the room or in a set of objects.","Describe what repeats.","Create a new pattern using shapes, colors, or movement.","Challenge a partner to continue it."]
+      },
+      {
+        title:"The Great Wind-Powered Sail",category:"Engineering",grade:"3–5",
+        description:"Design a paper sail that can move a small vehicle using a gentle puff of air.",
+        body:"Can you use wind to move a small paper vehicle? Explore how sail shape and size affect movement.",
+        steps:["Create a simple paper vehicle and attach a sail.","Use a gentle fan or teacher-approved air source.","Test different sail shapes and sizes.","Record which design travels the farthest."]
+      },
+      {
+        title:"AI: Helpful or Not?",category:"Technology",grade:"6",
+        description:"Explore how people use artificial intelligence and practice asking thoughtful questions about its output.",
+        body:"AI tools can help people brainstorm, organize ideas, and recognize patterns. They can also make mistakes. Explore when technology is useful and when human judgment matters.",
+        steps:["Choose a familiar task, such as brainstorming story ideas.","Discuss how a digital tool might help.","Identify what a person should check or decide.","Create a list of responsible-use reminders."]
+      },
+      {
+        title:"Recycled Materials Rethink",category:"Creative Design",grade:"All K–6",
+        description:"Turn clean recycled materials into a useful new creation with a purpose.",
+        body:"Designers often find new possibilities in materials that might otherwise be thrown away. What can your team create?",
+        steps:["Gather clean, safe recycled materials.","Choose a purpose for your creation.","Sketch a plan and build a prototype.","Share what you would change in version two."]
+      },
+      {
+        title:"Make a Marble Maze",category:"Engineering",grade:"All K–6",
+        description:"Create a maze that guides a marble from start to finish using walls, ramps, and turns.",
+        body:"Your goal is to create a path that lets a marble travel from the starting point to the finish without leaving the maze.",
+        steps:["Sketch a maze with a clear start and finish.","Build walls and ramps using classroom materials.","Test the marble and notice where it gets stuck.","Adjust the design and test again."]
+      }
+    ];
+
+    const stemLabels = {
+      "Engineering":"Engineering",
+      "Coding":"Coding & Technology",
+      "Science":"Science & Discovery",
+      "Creative Design":"Creative Design",
+      "Math & Science":"Math & Science",
+      "Technology":"Technology"
+    };
+
+    const byId = id => document.getElementById(id);
+    const cards = byId("stemCards");
+
+    function renderActivities() {
+      const query = byId("stemSearch").value.trim().toLowerCase();
+      const grade = byId("stemGrade").value;
+
+      const found = activities.filter(item => {
+        const matchesQuery = !query ||
+          (item.title + " " + item.description + " " + item.category).toLowerCase().includes(query);
+        const matchesGrade = !grade || item.grade === grade || item.grade === "All K–6";
+        return matchesQuery && matchesGrade;
+      });
+
+      byId("stemCount").textContent =
+        `Showing ${found.length} of ${activities.length} STEM adventures.`;
+
+      cards.innerHTML = found.length
+        ? found.map(item => {
+            const index = activities.indexOf(item);
+            return `
+              <article class="stem-card-item">
+                <div class="stem-tags">
+                  <span class="stem-tag">${stemLabels[item.category] || item.category}</span>
+                  <span class="stem-tag grade">${item.grade}</span>
+                </div>
+                <h3>${item.title}</h3>
+                <p>${item.description}</p>
+                <button type="button" data-stem-open="${index}">Explore this challenge →</button>
+              </article>`;
+          }).join("")
+        : '<div class="stem-empty">No matches yet. Try another search or clear your filters. ✨</div>';
+    }
+
+    function openActivity(index) {
+      const item = activities[index];
+      if (!item) return;
+
+      byId("stemDialogTitle").textContent = item.title;
+      byId("stemDialogBody").innerHTML = `
+        <p>${item.body}</p>
+        <strong style="font:600 17px Fredoka;color:#174d4b">Your mission:</strong>
+        <ol>${item.steps.map(step => `<li>${step}</li>`).join("")}</ol>
+        <p><em>Remember: test, learn, improve, and try again!</em></p>`;
+
+      byId("stemDialog").classList.add("open");
+    }
+
+    cards.addEventListener("click", event => {
+      const button = event.target.closest("[data-stem-open]");
+      if (button) openActivity(Number(button.dataset.stemOpen));
+    });
+
+    ["stemSearch","stemGrade"].forEach(id => {
+      byId(id).addEventListener("input", renderActivities);
+    });
+
+    byId("stemClear").addEventListener("click", () => {
+      byId("stemSearch").value = "";
+      byId("stemGrade").value = "";
+      renderActivities();
+    });
+
+    function closeDialog() {
+      byId("stemDialog").classList.remove("open");
+    }
+
+    byId("stemClose").addEventListener("click", closeDialog);
+    byId("stemDialog").addEventListener("click", event => {
+      if (event.target.id === "stemDialog") closeDialog();
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeDialog();
+    });
+
+    const menuToggle = byId("menuToggle");
+    const mainNav = byId("mainNav");
+    menuToggle.addEventListener("click", () => {
+      const open = mainNav.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(open));
+      menuToggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+    });
+
+    byId("year").textContent = new Date().getFullYear();
+    renderActivities();
+  </script>
+</body>
+</html>
